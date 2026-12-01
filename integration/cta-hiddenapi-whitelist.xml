@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Place at /product/etc/sysconfig/cta-hiddenapi-whitelist.xml
+     Same mechanism Sony uses for com.sonymobile.ctaserviceacore. Needed because
+     the shims reach @SystemApi methods (AppOpsManager.setMode,
+     PackageManager.grantRuntimePermission/revokeRuntimePermission) via
+     reflection; the whitelist exempts the packages from hidden-API checks. -->
+<config>
+    <hidden-api-whitelisted-app package="com.sonymobile.cta"/>
+    <hidden-api-whitelisted-app package="jp.co.sony.mc.poprovider"/>
+</config>

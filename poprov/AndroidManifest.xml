@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="jp.co.sony.mc.poprovider"
+    android:versionCode="14000002"
+    android:versionName="14.0.A.0.2-shim">
+
+    <uses-sdk android:minSdkVersion="30" android:targetSdkVersion="34" />
+
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
+    <!-- Needs priv-app + privapp-permissions allowlist to actually be granted.
+         Used by the provider to apply PowerOptimizer's levels to app ops. -->
+    <uses-permission android:name="android.permission.MANAGE_APP_OPS_MODES" />
+    <uses-permission android:name="android.permission.CHANGE_APP_IDLE_STATE" />
+    <uses-permission android:name="android.permission.FORCE_STOP_PACKAGES" />
+    <uses-permission android:name="android.permission.KILL_BACKGROUND_PROCESSES" />
+
+    <application
+        android:label="PO Provider"
+        android:allowBackup="false"
+        android:allowClearUserData="false">
+
+        <!-- Replaces the Sony PO Provider. Exported without a permission on
+             purpose: PowerOptimizer is signed with Sony's app key and cannot
+             hold our testkey signature permission. -->
+        <provider
+            android:name="jp.co.sony.mc.poprovider.smartoptimizer.OptimizerProvider"
+            android:authorities="jp.co.sony.mc.poprovider.OptimizerProvider"
+            android:enabled="true"
+            android:exported="true"
+            android:multiprocess="true" />
+    </application>
+</manifest>

@@ -1,0 +1,11 @@
+﻿build/
+poprov/build/
+work/
+*.apk
+*.idsig
+*.dex
+*.jar
+*.class
+*.log
+*.png
+*.keystore
